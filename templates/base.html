@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}MKS Engineering{% endblock %}</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+
+  <style>
+    .clip-pentagon {
+      clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    }
+    .icon-tiktok {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    <style>
+  @keyframes logo-enter {
+    0% {
+      opacity: 0;
+      transform: scale(0.85) translateY(-8px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes logo-pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.04);
+    }
+  }
+
+  .logo-animate {
+    animation:
+      logo-enter 0.9s ease-out forwards,
+      logo-pulse 4s ease-in-out infinite;
+    animation-delay: 0s, 1.2s;
+  }
+
+
+  </style>
+
+  <style>
+    {% comment %} 
+     brillance du header
+    {% endcomment %}
+  .nav-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-glow::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+    animation: nav-shine 4.5s ease-in-out infinite;
+    animation-delay: 2.5s;
+  }
+
+  @keyframes nav-shine {
+    0% {
+      left: -60%;
+    }
+    50% {
+      left: 100%;
+    }
+    100% {
+      left: -60%;
+    }
+  }
+</style>
+
+
+
+
+
+    
+      
+
+
+  
+
+
+
+
+
+
+<body class="bg-background-light font-display">
+    
+  {% include "pages/headers/header_white.html" %}
+  {% include "pages/headers/header_blue.html" %}
+  {% include "pages/script.html" %}
+  {% include "pages/core/home.html" %}
+  {% include "pages/footer/footer.html" %}
+
+
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+{% load static %}
+
+<!-- ================= BARRES AVANT FOOTER ================= -->
+<div class="w-full h-5 bg-primary relative overflow-hidden">
+  {% comment %} <div class="footer-bubbles">
+    <span style="left:10%; width:6px; height:6px; animation-duration:8s;"></span>
+    <span style="left:25%; width:10px; height:10px; animation-duration:12s;"></span>
+    <span style="left:40%; width:7px; height:7px; animation-duration:9s;"></span>
+    <span style="left:60%; width:12px; height:12px; animation-duration:14s;"></span>
+    <span style="left:75%; width:6px; height:6px; animation-duration:10s;"></span>
+  </div> {% endcomment %}
+</div>
+
+<div class="w-full h-2.5 bg-white"></div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-primary text-white relative overflow-visible">
+
+  <!-- BULLES -->
+  {% comment %} <div class="footer-bubbles">
+    <span style="left:15%; width:8px; height:8px; animation-duration:11s;"></span>
+    <span style="left:30%; width:12px; height:12px; animation-duration:15s;"></span>
+    <span style="left:50%; width:6px; height:6px; animation-duration:9s;"></span>
+    <span style="left:70%; width:10px; height:10px; animation-duration:13s;"></span>
+    <span style="left:85%; width:7px; height:7px; animation-duration:10s;"></span>
+  </div> {% endcomment %}
+
+  <!-- CONTENU -->
+  <div class="max-w-7xl mx-auto px-6 py-16 footer-content">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+
+      <!-- ===== CONTACTS ===== -->
+      <div>
+        <h3 class="text-lg font-semibold mb-5">Contacts</h3>
+
+        <ul class="space-y-4 text-sm">
+          <li class="flex items-center gap-3">
+            <img src="{% static 'icons/phone.png' %}" class="w-5 h-5">
+            <span>+243 972 717 272</span>
+          </li>
+
+          <li class="flex items-center gap-3">
+            <img src="{% static 'icons/gmail.png' %}" class="w-5 h-5">
+            <span>support@mksengineering.net</span>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <img src="{% static 'icons/location.png' %}" class="w-5 h-5 mt-1">
+            <span>
+              Av. Kyakabila Dieudonné,<br>
+              Q/Joli Site, C/Manika,<br>
+              V/Kolwezi
+            </span>
+          </li>
+        </ul>
+
+        <div class="flex gap-4 mt-5">
+          <a href="#"><img src="{% static 'icons/facebook.png'  %}" class="w-5 h-5" style="width:20px;height:20px;background:red;opacity:1;filter:none;"></a>
+          <a href="#"><img src="{% static 'icons/tiktok.png' %}" class="w-5 h-5"></a>
+        </div>
+      </div>
+
+      <!-- ===== SERVICES ===== -->
+      <div>
+        <h3 class="text-lg font-semibold mb-5">Nos services</h3>
+
+        <ul class="space-y-2 text-sm text-gray-200">
+          <li>Construction</li>
+          <li>Soudure</li>
+          <li>Solutions informatiques</li>
+          <li>Formations en informatique</li>
+          <li>Audiovisuel</li>
+          <li>Assainissement & nettoyage</li>
+          <li>Gardienage</li>
+          <li>CCTV</li>
+          <li>Agropastoral</li>
+          <li>Habillement</li>
+        </ul>
+      </div>
+
+      <!-- ===== NEWSLETTER ===== -->
+      <div>
+        <h3 class="text-lg font-semibold mb-5">Restez informé</h3>
+
+        <p class="text-sm text-gray-200 mb-5">
+          Abonnez-vous à notre newsletter pour recevoir nos offres et actualités.
+        </p>
+
+        <form class="flex flex-col gap-3">
+          <input
+            type="email"
+            placeholder="Votre adresse email"
+            class="px-4 py-2 rounded-md text-gray-800 focus:outline-none"
+          >
+
+          <button
+            type="submit"
+            class="bg-white text-primary font-semibold py-2 rounded-md hover:bg-gray-200 transition"
+          >
+            S'inscrire
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <p class="text-center text-sm font-semibold mt-14 border-t border-white/20 pt-6">
+      © 2026 MKS Engineering — Tous droits réservés
+    </p>
+
+  </div>
+</footer>

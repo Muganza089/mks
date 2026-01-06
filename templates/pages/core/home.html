@@ -1,0 +1,55 @@
+<!-- ================= CONTENU BLANC ================= -->
+<main class="bg-background-light py-12 px-4">
+
+  {% load static %}
+
+<section class="relative w-full min-h-screen bg-white overflow-hidden">
+
+  <!-- VIDEO BACKGROUND -->
+  <video
+    autoplay
+    muted
+    loop
+    playsinline
+    class="absolute top-0 left-0 w-full h-full object-cover z-0"
+  >
+    <source src="{% static 'videos/background.mp4' %}" type="video/mp4">
+  </video>
+
+  <!-- OVERLAY (pour lisibilité) -->
+  <div class="relative z-20 max-w-7xl mx-auto px-6 py-24">
+    <div class="flex flex-col md:flex-row items-center justify-center gap-12 text-center md:text-left">
+
+      <!-- TEXTE -->
+      <div class="max-w-xl">
+        <h1 class="text-4xl font-bold text-primary mb-4">
+          MKS Engineering
+        </h1>
+        <p class="text-gray-700">
+          Innovation, ingénierie et solutions durables pour l’avenir.
+        </p>
+      </div>
+
+      <!-- IMAGE -->
+      <div class="flex justify-center">
+                  <img 
+            src="{% static 'images/engineer.png' %}"
+            alt="Engineer illustration"
+            class="w-64 md:w-80 lg:w-96 object-contain 
+                 
+                  brightness-150
+               
+                  transition duration-500"
+          >
+
+
+      </div>
+
+    </div>
+</div>
+
+
+
+
+
+</section>

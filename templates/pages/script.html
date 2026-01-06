@@ -1,0 +1,131 @@
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0A2440",
+            "background-light": "#FFFFFF",
+            "background-dark": "#0A2440",
+          },
+          fontFamily: {
+            display: ["Roboto", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+{% load static %}
+
+<div id="cursor">
+  <span class="pupil"></span>
+  <span class="orbit o1"></span>
+  <span class="orbit o2"></span>
+  <span class="orbit o3"></span>
+</div>
+
+<script>
+  const cursor = document.getElementById("cursor");
+  const pupil = cursor.querySelector(".pupil");
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+
+  let currentX = mouseX;
+  let currentY = mouseY;
+
+  let lastX = mouseX;
+  let lastY = mouseY;
+
+  let pupilX = 0;
+  let pupilY = 0;
+
+  /* ───────── États ───────── */
+  let isSpinning = false;
+  let spinAngle = 0;
+  let spinSpeed = 0.35;
+  let spinTime = 0;
+
+  /* ───────── Réglages ───────── */
+  const pupilRadius = 8;        // proche de la circonférence
+  const returnSpeed = 0.12;
+  const followSpeed = 0.25;
+  const movementThreshold = 0.5;
+  const maxSpinTime = 900;      // durée rotation visible (ms)
+
+  document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animate() {
+    /* ───────── Position curseur ───────── */
+    currentX += (mouseX - currentX) * followSpeed;
+    currentY += (mouseY - currentY) * followSpeed;
+
+    cursor.style.left = currentX + "px";
+    cursor.style.top = currentY + "px";
+
+    /* ───────── ROTATION AU CLIC ───────── */
+    if (isSpinning) {
+      spinAngle += spinSpeed;
+
+      pupilX = Math.cos(spinAngle) * pupilRadius;
+      pupilY = Math.sin(spinAngle) * pupilRadius;
+
+      spinTime += 16;
+
+      if (spinTime >= maxSpinTime) {
+        isSpinning = false;
+      }
+    } 
+    else {
+      /* ───────── Suivi directionnel ───────── */
+      const dx = mouseX - lastX;
+      const dy = mouseY - lastY;
+      const distance = Math.hypot(dx, dy);
+
+      if (distance > movementThreshold) {
+        const nx = dx / distance;
+        const ny = dy / distance;
+
+        pupilX = nx * pupilRadius;
+        pupilY = ny * pupilRadius;
+      } else {
+        pupilX += (0 - pupilX) * returnSpeed;
+        pupilY += (0 - pupilY) * returnSpeed;
+      }
+    }
+
+    pupil.style.transform =
+      `translate(-50%, -50%) translate(${pupilX}px, ${pupilY}px)`;
+
+    /* ───────── Inclinaison sphère ───────── */
+    const tiltX = Math.max(-8, Math.min(8, pupilY * 1.2));
+    const tiltY = Math.max(-8, Math.min(8, -pupilX * 1.2));
+
+    cursor.style.transform = `
+      translate(-50%, -50%)
+      rotateX(${tiltX}deg)
+      rotateY(${tiltY}deg)
+    `;
+
+    lastX = mouseX;
+    lastY = mouseY;
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  /* ───────── Déclencheur clic ───────── */
+  document.addEventListener("click", () => {
+    isSpinning = true;
+    spinAngle = 0;
+    spinTime = 0;
+
+    cursor.classList.add("boost");
+    setTimeout(() => cursor.classList.remove("boost"), maxSpinTime);
+  });
+</script>
