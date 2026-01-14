@@ -1,55 +1,146 @@
-<!-- ================= CONTENU BLANC ================= -->
-<main class="bg-background-light py-12 px-4">
+{% load static %}
 
-  {% load static %}
+<!-- ================= VIDEO SLIDER (TOP) ================= -->
+<section class="relative w-full h-screen overflow-hidden bg-black">
 
-<section class="relative w-full min-h-screen bg-white overflow-hidden">
+  <!-- 🎥 SLIDER -->
+  <div class="swiper w-full h-full relative z-0">
 
-  <!-- VIDEO BACKGROUND -->
-  <video
-    autoplay
-    muted
-    loop
-    playsinline
-    class="absolute top-0 left-0 w-full h-full object-cover z-0"
-  >
-    <source src="{% static 'videos/background.mp4' %}" type="video/mp4">
-  </video>
+    <div class="swiper-wrapper">
 
-  <!-- OVERLAY (pour lisibilité) -->
-  <div class="relative z-20 max-w-7xl mx-auto px-6 py-24">
-    <div class="flex flex-col md:flex-row items-center justify-center gap-12 text-center md:text-left">
-
-      <!-- TEXTE -->
-      <div class="max-w-xl">
-        <h1 class="text-4xl font-bold text-primary mb-4">
-          MKS Engineering
-        </h1>
-        <p class="text-gray-700">
-          Innovation, ingénierie et solutions durables pour l’avenir.
-        </p>
+      <!-- VIDEO 1 -->
+      <div class="swiper-slide">
+        <video autoplay muted loop playsinline
+               class="w-full h-full object-cover video-blue-tone">
+          <source src="{% static 'videos/IT.mp4' %}" type="video/mp4">
+        </video>
       </div>
 
       <!-- IMAGE -->
-      <div class="flex justify-center">
-                  <img 
+      <div class="swiper-slide">
+        <img
+          src="{% static 'images/construction.jpg' %}"
+          alt="Construction"
+          class="w-full h-full object-cover grayscale"
+        >
+      </div>
+
+      <!-- VIDEO 2 -->
+      <div class="swiper-slide">
+        <video autoplay muted loop playsinline
+               class="w-full h-full object-cover video-blue-tone">
+          <source src="{% static 'videos/welder.mp4' %}" type="video/mp4">
+        </video>
+      </div>
+
+    </div>
+
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- 🎨 OVERLAY BLEU CINÉMATIQUE -->
+  <div class="pointer-events-none absolute inset-0 z-5 bg-primary/30 mix-blend-color"></div>
+
+  <!-- ⚙️ OVERLAY ENGRENAGES -->
+  <div class="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+
+    <svg class="gear gear-1 absolute top-20 left-20 opacity-40" viewBox="0 0 100 100">
+      <path d="M50 30a20 20 0 100 40a20 20 0 000-40zm38 20l-6-2a32 32 0 00-2-6l4-5l-7-7l-5 4a32 32 0 00-6-2l-2-6H40l-2 6a32 32 0 00-6 2l-5-4l-7 7l4 5a32 32 0 00-2 6l-6 2v10l6 2a32 32 0 002 6l-4 5l7 7l5-4a32 32 0 006 2l2 6h10l2-6a32 32 0 006-2l5 4l7-7l-4-5a32 32 0 002-6l6-2V50z"
+        fill="none" stroke="white" stroke-width="2"/>
+    </svg>
+
+    <svg class="gear gear-2 absolute bottom-32 right-24 opacity-30" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="30" fill="none" stroke="white" stroke-width="2"/>
+    </svg>
+
+    <svg class="gear gear-3 absolute top-1/2 left-1/2 opacity-20" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="1.5"/>
+    </svg>
+
+  </div>
+
+  <!-- 🔥 BOUTON VOIR PLUS -->
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20">
+    <a href="#hero-section" class="group flex flex-col items-center">
+      <span class="mb-3 px-10 py-4 bg-primary text-white text-base font-bold uppercase tracking-wider
+                   shadow-xl shadow-primary/40 hover:bg-white hover:text-primary transition duration-300">
+        Voir plus
+      </span>
+      <svg class="w-7 h-7 text-primary animate-bounce" fill="none" stroke="currentColor" stroke-width="2"
+           viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </a>
+  </div>
+
+</section>
+
+<!-- ================= HERO / A PROPOS ================= -->
+<section id="hero-section" class="w-full min-h-screen bg-white">
+
+  <div class="relative w-full min-h-screen overflow-visible">
+
+    <!-- VIDEO BACKGROUND -->
+    <video autoplay muted loop playsinline
+           class="absolute inset-0 w-full h-full object-cover video-blue-tone">
+      <source src="{% static 'videos/background.mp4' %}" type="video/mp4">
+    </video>
+
+    <!-- OVERLAY BLEU DOUX -->
+    <div class="absolute inset-0 bg-primary/20"></div>
+
+    <!-- CONTENU -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-24">
+
+      <div class="flex flex-col md:flex-row items-center gap-12">
+
+        <!-- IMAGE -->
+        <div class="flex justify-center">
+          <img
             src="{% static 'images/engineer.png' %}"
             alt="Engineer illustration"
-            class="w-64 md:w-80 lg:w-96 object-contain 
-                 
-                  brightness-150
-               
-                  transition duration-500"
+            class="w-64 md:w-80 lg:w-96 object-contain brightness-150"
           >
+        </div>
 
+        <!-- CARD A PROPOS -->
+        <div class="bg-white/90 backdrop-blur-xl p-10 md:p-12
+                    
+                    border border-black/5
+                 ">
+
+          <h2 class="text-4xl font-extrabold text-gray-900 mb-4">
+            À propos de <span class="text-primary">MKS Engineering</span>
+          </h2>
+
+          <p class="text-sm uppercase tracking-widest text-gray-500 mb-6">
+            Mondela Kabwita Services d’Ingénieries
+          </p>
+
+          <p class="text-gray-800 text-lg leading-relaxed mb-5">
+            <strong>MKS Engineering</strong> est une société spécialisée dans
+            la fourniture de <strong>services multisectoriels professionnels</strong>.
+          </p>
+
+          <p class="text-gray-800 text-lg leading-relaxed mb-8">
+            Des solutions fiables, modernes et conformes aux standards internationaux.
+          </p>
+
+        </div>
 
       </div>
 
     </div>
-</div>
 
-
-
-
-
+  </div>
 </section>
+
+{% include "pages/services.html" %}
+{% include "pages/formations.html" %}
+
+<!-- ================= CSS GLOBAL ================= -->
+<style>
+.video-blue-tone {
+  filter: grayscale(70%) brightness(0.9) contrast(1.05);
+}
+</style>

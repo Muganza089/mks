@@ -1,0 +1,174 @@
+{% load static %}
+
+<!-- ================= HERO HEADER ================= -->
+<section class="relative w-full h-[70vh] overflow-hidden">
+
+  <!-- IMAGE -->
+  <img
+    src="{% static 'images/tech.jpg' %}"
+    alt="Technologie et ingénierie"
+    class="absolute inset-0 w-full h-full object-cover"
+  >
+
+  <!-- OVERLAY -->
+  <div class="absolute inset-0 bg-black/60"></div>
+
+  <!-- CONTENT -->
+  <div class="relative z-10 h-full flex flex-col justify-center items-center text-center text-white px-6">
+
+    <p class="uppercase tracking-widest text-sm mb-4 text-gray-300">
+      Home / À propos
+    </p>
+
+    <h1 class="text-4xl md:text-6xl font-extrabold">
+      À propos de MKS Engineering
+    </h1>
+
+    <p class="max-w-2xl mt-6 text-lg text-gray-200">
+      Mondela Kabwita Services d’Ingénieries – Une vision moderne au service
+      du développement et de l’innovation.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ================= CONTENU ================= -->
+<section class="bg-white py-24">
+
+  <div class="max-w-7xl mx-auto px-6 space-y-24">
+
+    <!-- QUI SOMMES-NOUS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">
+          Qui sommes-nous ?
+        </h2>
+
+        <p class="text-gray-700 text-lg leading-relaxed">
+          <strong>MKS Engineering</strong> est une société à responsabilité limitée
+          basée à <strong>Kolwezi</strong>, spécialisée dans la fourniture de services
+          professionnels multisectoriels. Notre entreprise est née de la volonté
+          d’apporter des solutions fiables, modernes et durables aux défis
+          techniques, technologiques et organisationnels rencontrés par les
+          entreprises, institutions et particuliers.
+        </p>
+
+        <p class="text-gray-700 text-lg leading-relaxed">
+          Grâce à une équipe qualifiée et à une approche orientée résultats,
+          MKS Engineering intervient dans plusieurs domaines clés, allant des
+          services informatiques au génie civil, en passant par la sécurité,
+          le nettoyage professionnel, l’audiovisuel et la fourniture
+          d’équipements spécialisés.
+        </p>
+      </div>
+
+      <div class="w-full h-[340px] overflow-hidden rounded-2xl shadow-xl">
+        <img
+          src="{% static 'images/team.jpg' %}"
+          alt="Équipe MKS Engineering"
+          class="w-full h-full object-cover"
+        >
+      </div>
+
+    </div>
+
+    <!-- DOMAINES -->
+    <div class="space-y-8">
+
+      <h2 class="text-4xl font-bold text-gray-900 text-center">
+        Nos domaines d’intervention
+      </h2>
+
+      <p class="text-gray-700 text-lg leading-relaxed max-w-4xl mx-auto text-center">
+        Nous opérons dans une diversité de secteurs afin d’offrir une prise en charge
+        complète et cohérente des besoins de nos clients. Nos services incluent
+        notamment les solutions informatiques et bureautiques, les formations
+        professionnelles (Excel, Word, PowerPoint, Windows), les travaux de génie
+        civil, la sécurité industrielle, le nettoyage et l’assainissement, ainsi que
+        les prestations audiovisuelles et logistiques.
+      </p>
+
+    </div>
+
+    <!-- POURQUOI NOUS CHOISIR -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+
+      <div class="w-full h-[320px] overflow-hidden rounded-2xl shadow-xl">
+        <img
+          src="{% static 'images/professional-team.jpg' %}"
+          alt="Expertise professionnelle"
+          class="w-full h-full object-cover"
+        >
+      </div>
+
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">
+          Pourquoi nous choisir ?
+        </h2>
+
+        <p class="text-gray-700 text-lg leading-relaxed">
+          Choisir MKS Engineering, c’est faire le choix d’un partenaire fiable,
+          structuré et engagé. Nous privilégions une approche basée sur la qualité,
+          la rigueur et l’écoute du client. Chaque projet est étudié avec attention
+          afin de proposer des solutions sur mesure, adaptées aux réalités locales
+          tout en respectant les standards professionnels internationaux.
+          Notre polyvalence, notre sens de la responsabilité et notre capacité
+          d’adaptation constituent des atouts majeurs dans la réussite
+          des projets qui nous sont confiés.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- OBJECTIF -->
+    <div class="space-y-6 max-w-5xl mx-auto text-center">
+
+      <h2 class="text-4xl font-bold text-gray-900">
+        Notre objectif
+      </h2>
+
+      <p class="text-gray-700 text-lg leading-relaxed">
+        Notre objectif principal est de contribuer activement au développement
+        économique et technologique en fournissant des services efficaces,
+        durables et accessibles. Nous aspirons à devenir une référence dans
+        l’ingénierie de services en Afrique centrale, en accompagnant nos
+        partenaires vers une croissance responsable, innovante et pérenne.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= BARRE GLOW + CTA ================= -->
+<section class="relative py-24 overflow-hidden">
+
+  <!-- GLOW BACKGROUND -->
+  <div class="absolute inset-0 bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 blur-2xl opacity-70"></div>
+
+  <!-- CONTENT -->
+  <div class="relative z-10 max-w-5xl mx-auto text-center px-6 space-y-8">
+
+    <h2 class="text-4xl md:text-5xl font-extrabold text-white">
+      Construisons l’avenir ensemble
+    </h2>
+
+    <p class="text-gray-100 text-lg max-w-3xl mx-auto">
+      Vous avez un projet, une idée ou un besoin spécifique ?
+      MKS Engineering est prêt à vous accompagner avec expertise
+      et engagement.
+    </p>
+
+    <button
+      class="px-10 py-4 bg-white text-blue-700 font-bold text-lg
+             shadow-xl hover:scale-105 transition-transform duration-300"
+    >
+      Travaillons ensemble
+    </button>
+
+  </div>
+
+</section>

@@ -1,0 +1,153 @@
+{% load static %}
+
+<!-- ================= HERO CONTACT ================= -->
+<section class="relative w-full h-[320px] overflow-hidden">
+
+  <img
+    src="{% static 'images/tech.jpg' %}"
+    alt="Contact MKS Engineering"
+    class="w-full h-full object-cover"
+  >
+
+  <div class="absolute inset-0 bg-black/60"></div>
+
+  <div class="absolute inset-0 flex items-center justify-center">
+    <h1 class="text-white text-4xl md:text-5xl font-extrabold tracking-wide">
+      Home / Contact
+    </h1>
+  </div>
+
+</section>
+
+<!-- ================= CONTENU CONTACT ================= -->
+<section class="w-full bg-white py-20">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch">
+
+      <!-- ================= FORMULAIRE (GAUCHE) ================= -->
+      <div class="flex flex-col justify-center p-10">
+
+        <h2 class="text-3xl font-extrabold text-gray-700 mb-6 text-center">
+          Contactez-nous
+        </h2>
+
+        <form class="space-y-6">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2 text-center">
+                Nom complet
+              </label>
+              <input
+                type="text"
+                placeholder="Votre nom"
+                class="w-full px-4 py-3
+                       border border-gray-300
+                       bg-white text-gray-700 placeholder-gray-400
+                       focus:outline-none focus:ring-2 focus:ring-brand-emerald"
+              >
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2 text-center">
+                Email
+              </label>
+              <input
+                type="email"
+                placeholder="exemple@email.com"
+                class="w-full px-4 py-3
+                       border border-gray-300
+                       bg-white text-gray-700 placeholder-gray-400
+                       focus:outline-none focus:ring-2 focus:ring-brand-emerald"
+              >
+            </div>
+
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2 text-center">
+              Message
+            </label>
+            <textarea
+              rows="6"
+              placeholder="Écrivez votre message ici..."
+              class="w-full px-4 py-3
+                     border border-gray-300
+                     bg-white text-gray-700 placeholder-gray-400
+                     focus:outline-none focus:ring-2 focus:ring-brand-emerald
+                     resize-none">
+            </textarea>
+          </div>
+
+          <div class="flex justify-center">
+            <button
+              type="submit"
+              class="px-14 py-4 text-white font-bold uppercase tracking-wider
+                     bg-gradient-to-br from-brand-gray via-brand-blue to-brand-emerald
+                     shadow-xl hover:scale-105 transition duration-300">
+              Envoyer le message
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+      <!-- ================= COORDONNÉES (DROITE) ================= -->
+      <div class="h-full">
+
+        <div class="h-full flex items-center
+            bg-gradient-to-br
+            from-brand-gray via-brand-blue to-brand-emerald
+            border border-black/10">
+
+          <div class="p-10 w-full text-white text-center space-y-10">
+
+            <h3 class="text-3xl font-extrabold">
+              Nos coordonnées
+            </h3>
+
+            <div class="space-y-2">
+              <h4 class="text-xl font-bold">Téléphone</h4>
+              <img src="{% static 'icons/phone.png' %}"
+                   class="w-8 h-8 mx-auto filter invert brightness-200">
+              <p class="font-semibold">+243 972 717 272</p>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xl font-bold">Email</h4>
+              <img src="{% static 'icons/gmail.png' %}"
+                   class="w-8 h-8 mx-auto filter invert brightness-200">
+              <p class="font-semibold">support@mksengineering.net</p>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xl font-bold">Adresse</h4>
+              <img src="{% static 'icons/location.png' %}"
+                   class="w-8 h-8 mx-auto filter invert brightness-200">
+              <p class="font-semibold">Kolwezi – RDC</p>
+            </div>
+
+            <div class="flex justify-center gap-8 pt-6">
+              <a href="#" class="hover:scale-125 transition">
+                <img src="{% static 'icons/facebook.png' %}"
+                     class="w-7 h-7 filter invert brightness-200">
+              </a>
+              <a href="#" class="hover:scale-125 transition">
+                <img src="{% static 'icons/tiktok.png' %}"
+                     class="w-7 h-7 filter invert brightness-200">
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

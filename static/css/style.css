@@ -81,3 +81,41 @@ body {
 footer img {
   filter: brightness(0) invert(1);
 }
+
+
+
+
+/* ⚙️ Gears animation */
+.gear {
+  position: absolute;
+  opacity: 0.12;
+  animation: spin linear infinite;
+}
+
+.gear-1 {
+  width: 380px;
+  top: 10%;
+  left: 5%;
+  animation-duration: 60s;
+}
+
+.gear-2 {
+  width: 280px;
+  bottom: 15%;
+  right: 10%;
+  animation-duration: 45s;
+  animation-direction: reverse;
+}
+
+.gear-3 {
+  width: 450px;
+  top: 20%;
+  right: 25%;
+  animation-duration: 90s;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
