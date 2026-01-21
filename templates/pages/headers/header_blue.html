@@ -1,93 +1,38 @@
-<nav id="mainNav"
-     class="bg-primary nav-glow w-full z-[10000]
-            transition-all duration-500 ease-in-out  overflow-visible">
+{% load static %}
 
-  <div class="max-w-7xl mx-auto px-6 transition-all duration-500 ">
-    <ul id="navList"
-        class="flex justify-center space-x-4 py-3
-               text-white font-semibold uppercase text-sm
-               transition-all duration-500">
+<header class="bg-primary border-b border-white/10 nav-glow">
+  <div class="max-w-7xl mx-auto px-6 py-3">
 
-      <!-- Home -->
-      <li>
-        <a href="{% url 'home' %}" class="px-4 py-2 hover:bg-white hover:text-primary transition">
-          Home
+    <!-- INFOS CENTRÉES -->
+    <nav class="hidden lg:flex items-center justify-center
+                gap-8 text-sm text-white font-medium">
+
+      <div class="flex items-center gap-2 hover:text-white/80 transition">
+        <img src="{% static 'icons/phone.png' %}" class="w-5 h-5 invert">
+        <span>+243 972 717 272</span>
+      </div>
+
+      <div class="flex items-center gap-2 hover:text-white/80 transition">
+        <img src="{% static 'icons/gmail.png' %}" class="w-5 h-5 invert">
+        <span>support@mksengineering.net</span>
+      </div>
+
+      <div class="flex items-center gap-2 hover:text-white/80 transition">
+        <img src="{% static 'icons/location.png' %}" class="w-5 h-5 invert">
+        <span>Kolwezi – RDC</span>
+      </div>
+
+      <!-- RÉSEAUX SOCIAUX -->
+      <div class="flex items-center gap-4 ml-6">
+        <a href="#" class="hover:scale-110 transition">
+          <img src="{% static 'icons/facebook.png' %}" class="w-5 h-5 invert">
         </a>
-      </li>
-
-      <!-- Services -->
-      <li class="relative group">
-        <a href="#" class="px-4 py-2 flex items-center gap-1
-                           hover:bg-white hover:text-primary transition">
-          Services
-          <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180"
-               fill="none" stroke="currentColor" stroke-width="2"
-               viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M19 9l-7 7-7-7" />
-          </svg>
+        <a href="#" class="hover:scale-110 transition">
+          <img src="{% static 'icons/tiktok.png' %}" class="w-5 h-5 invert">
         </a>
+      </div>
 
-        <!-- Dropdown -->
-        <ul class="absolute left-full top-0 ml-2 w-64
-                   bg-white text-gray-800
-                   shadow-xl border border-black/10
-                   opacity-0 invisible
-                   group-hover:opacity-100 group-hover:visible
-                   transition-all duration-300">
-          <li><a href="#" class="block px-5 py-3 hover:bg-primary hover:text-white">Construction</a></li>
-          <li><a href="#" class="block px-5 py-3 hover:bg-primary hover:text-white">Soudure</a></li>
-          <li><a href="#" class="block px-5 py-3 hover:bg-primary hover:text-white">Solutions informatiques</a></li>
-          <li><a href="#" class="block px-5 py-3 hover:bg-primary hover:text-white">Formations</a></li>
-        </ul>
-      </li>
+    </nav>
 
-      <li><a href="#" class="px-4 py-2 hover:bg-white hover:text-primary transition">Publications</a></li>
-      <li><a href="{% url 'contact' %}" class="px-4 py-2 hover:bg-white hover:text-primary transition">Contacts</a></li>
-      <li><a href="{% url 'about' %}" class="px-4 py-2 hover:bg-white hover:text-primary transition">À propos</a></li>
-
-    </ul>
   </div>
-</nav>
-
-
-
-<script>
-  const nav = document.getElementById('mainNav');
-  const navList = document.getElementById('navList');
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 200) {
-      // Mode vertical à gauche
-      nav.classList.remove('w-full');
-      nav.classList.add(
-        'fixed',
-        'left-0',
-        'top-1/2',
-        '-translate-y-1/2',
-        'w-auto',
-        'rounded-r-2xl',
-        'shadow-2xl'
-      );
-
-      navList.classList.remove(
-        'flex-row',
-        'justify-center',
-        'space-x-4'
-      );
-
-      navList.classList.add(
-        'flex-col',
-        'items-start',
-        'space-x-0',
-        'space-y-2',
-        'py-6'
-      );
-    } else {
-      // Mode horizontal normal
-      nav.className = 'bg-primary nav-glow w-full z-[10000] transition-all duration-500 ease-in-out';
-      navList.className = 'flex justify-center space-x-4 py-3 text-white font-semibold uppercase text-sm transition-all duration-500';
-    }
-  });
-</script>
-
+</header>

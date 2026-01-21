@@ -119,3 +119,24 @@ footer img {
   to   { transform: rotate(360deg); }
 }
 
+/* ================= PAGE LOADER ================= */
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.loader-hide {
+  animation: fadeOut 0.8s ease forwards;
+}
+#backToTop {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+#backToTop.flex {
+  opacity: 1;
+  transform: translateY(0);
+}
+

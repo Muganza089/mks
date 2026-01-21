@@ -1,179 +1,175 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark loading">
+
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>{% block title %}MKS Engineering{% endblock %}</title>
 
+  <!-- ================= BOOTLOADER CSS (CRITIQUE) ================= -->
+  <style>
+    /* Tant que la page charge, TOUT est masqué sauf le loader */
+    html.loading body > *:not(#bootloader) {
+      display: none !important;
+    }
+
+    /* Transition propre */
+    #bootloader {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+  </style>
+
+  <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+
+  <!-- Swiper -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
+  <!-- CSS -->
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+</head>
+<!-- ================= BACK TO TOP BUTTON ================= -->
+<button
+  id="backToTop"
+  aria-label="Remonter en haut"
+  class="fixed bottom-6 right-6 z-[9999]
+         hidden items-center justify-center
+         w-12 h-12 rounded-full
+         bg-primary text-white
+         shadow-lg
+         transition-all duration-300
+         hover:scale-110 hover:bg-black">
 
-  <style>
-    .clip-pentagon {
-      clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
-    }
-    .icon-tiktok {
-      width: 22px;
-      height: 22px;
-      fill: currentColor;
-    }
-
-    <style>
-  @keyframes logo-enter {
-    0% {
-      opacity: 0;
-      transform: scale(0.85) translateY(-8px);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-  }
-
-  @keyframes logo-pulse {
-    0%, 100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.04);
-    }
-  }
-
-  .logo-animate {
-    animation:
-      logo-enter 0.9s ease-out forwards,
-      logo-pulse 4s ease-in-out infinite;
-    animation-delay: 0s, 1.2s;
-  }
-
-
-  </style>
-
-  <style>
-    {% comment %} 
-     brillance du header
-    {% endcomment %}
-  .nav-glow {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .nav-glow::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -60%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(
-      120deg,
-      transparent,
-      rgba(255, 255, 255, 0.35),
-      transparent
-    );
-    animation: nav-shine 4.5s ease-in-out infinite;
-    animation-delay: 2.5s;
-  }
-
-  @keyframes nav-shine {
-    0% {
-      left: -60%;
-    }
-    50% {
-      left: 100%;
-    }
-    100% {
-      left: -60%;
-    }
-  }
-</style>
-
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  new Swiper('.swiper', {
-    loop: true,
-    autoplay: {
-      delay: 4000,
-      disableOnInteraction: false,
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      clickable: true,
-    },
-  });
-});
-</script>
+  <span class="material-icons text-2xl">
+    keyboard_arrow_up
+  </span>
+</button>
 
 <body class="bg-background-light font-display">
- 
-{% include "pages/headers/header_white.html" %}
-{% include "pages/headers/header_blue.html" %}
 
-<main id="content">
-  {% include page %}
-    <div class="w-full h-[450px] rounded-xl overflow-hidden shadow-lg">
-  <iframe
-    src="https://www.openstreetmap.org/export/embed.html?bbox=25.45,-10.70,25.55,-10.60&layer=mapnik"
-    class="w-full h-full border-0">
-  </iframe>
+<!-- ================= BOOTLOADER ================= -->
+<div
+  id="bootloader"
+  class="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-white">
+
+  <h1 class="text-2xl font-extrabold text-primary tracking-wide mb-6">
+    MKS Engineering
+  </h1>
+
+  <div class="relative w-16 h-16">
+    <div class="absolute inset-0 rounded-full border-4 border-primary/20"></div>
+    <div class="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin"></div>
+  </div>
+
+  <p class="mt-4 text-sm text-gray-500 tracking-wide">
+    Chargement…
+  </p>
 </div>
 
+<!-- ================= HEADERS ================= -->
+{% include "pages/headers/header_blue.html" %}
+{% include "pages/headers/header_white.html" %}
 
+<!-- ================= CONTENU ================= -->
+<main id="content">
+  {% include page %}
+
+  <!-- MAP -->
+  <div class="w-full h-[450px] overflow-hidden shadow-lg mt-12">
+    <iframe
+      src="https://www.openstreetmap.org/export/embed.html?bbox=25.45,-10.70,25.55,-10.60&layer=mapnik"
+      class="w-full h-full border-0"
+      loading="lazy">
+    </iframe>
+  </div>
 </main>
 
+<!-- ================= FOOTER ================= -->
 {% include "pages/footer/footer.html" %}
 {% include "pages/script.html" %}
 
+<!-- ================= SWIPER INIT ================= -->
+<script>
+  window.addEventListener("load", function () {
+
+    /* Initialisation Swiper APRÈS chargement total */
+    document.querySelectorAll('.swiper').forEach(swiperEl => {
+      new Swiper(swiperEl, {
+        loop: true,
+        autoplay: {
+          delay: 4000,
+          disableOnInteraction: false,
+        },
+        pagination: {
+          el: swiperEl.querySelector('.swiper-pagination'),
+          clickable: true,
+        },
+      });
+    });
+
+    /* Désactivation du bootloader */
+    const html = document.documentElement;
+    const loader = document.getElementById("bootloader");
+
+    html.classList.remove("loading");
+
+    loader.style.opacity = "0";
+    loader.style.transform = "scale(1.05)";
+
+    setTimeout(() => {
+      loader.remove();
+    }, 400);
+  });
+</script>
+<script>
+  const backToTopBtn = document.getElementById("backToTop");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) {
+      backToTopBtn.classList.remove("hidden");
+      backToTopBtn.classList.add("flex");
+    } else {
+      backToTopBtn.classList.add("hidden");
+      backToTopBtn.classList.remove("flex");
+    }
+  });
+
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+</script>
 
 
-
-</body>
+<!-- ================= TAILWIND CONFIG ================= -->
 <script>
   tailwind.config = {
     theme: {
       extend: {
         colors: {
-          'primary': '#0c213b',        // 🔵 ta couleur de base
+          primary: '#0c213b',
           'brand-gray': '#756e6e',
           'brand-blue': '#0c213b',
           'brand-green': '#10B981',
-          'brand-emerald': '#059669',
+          'brand-emerald': '#b1c3f1ff',
           'footer-color': '#0c1724',
-          
         },
-        animation: {
-          'float': 'float 6s ease-in-out infinite',
-          'fade-in': 'fadeIn 0.8s ease-out',
-          'slide-up': 'slideUp 0.6s ease-out'
+        fontFamily: {
+          heading: ['Poppins', 'ui-sans-serif'],
+          body: ['Quicksand', 'ui-sans-serif'],
         },
-        keyframes: {
-          float: {
-            '0%, 100%': { transform: 'translateY(0px)' },
-            '50%': { transform: 'translateY(-20px)' }
-          },
-          fadeIn: {
-            '0%': { opacity: '0' },
-            '100%': { opacity: '1' }
-          },
-          slideUp: {
-            '0%': { transform: 'translateY(30px)', opacity: '0' },
-            '100%': { transform: 'translateY(0)', opacity: '1' }
-          }
-        },
-        boxShadow: {
-          'glow': '0 10px 25px -5px rgba(59,130,246,0.25), 0 8px 10px -6px rgba(139,92,246,0.25)'
-        }
       }
     }
   }
 </script>
 
+</body>
 </html>
