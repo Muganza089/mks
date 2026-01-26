@@ -9,7 +9,6 @@ env/
 venv/
 
 # Django
-media/
 .envev/
 
 # IDE
