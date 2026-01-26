@@ -10,7 +10,7 @@ venv/
 
 # Django
 media/
-.env
+.envev/
 
 # IDE
 .vscode/
